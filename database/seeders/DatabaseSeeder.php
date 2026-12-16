@@ -13,16 +13,18 @@ class DatabaseSeeder extends Seeder
      * OWASP A07:2025 – Autentifikācijas kļūmes
      * OWASP A02:2025 – Drošības nepareiza konfigurācija
      * -------------------------------------------------------------------
-     * Administratora kontam NAV noklusētas paroles (piem., "admin/admin").
-     * Ja .env failā ir norādīts ADMIN_PASSWORD, izmanto to; citādi katru
-     * reizi tiek ģenerēta jauna, nejauša 20 simbolu parole, kas tiek
-     * parādīta TIKAI konsolē. Komanda `php artisan db:seed` palaista
-     * atkārtoti, atiestata administratora paroli.
+     * Administratora parole NAV ierakstīta kodā. Tā tiek ņemta no .env
+     * (ADMIN_PASSWORD), tāpēc to var nomainīt, nemainot kodu. Ja
+     * ADMIN_PASSWORD ir tukšs, tiek ģenerēta nejauša 20 simbolu parole
+     * (kriptogrāfiski drošs Str::password()), kas tiek parādīta TIKAI konsolē.
+     * Parole tiek saglabāta kā bcrypt jaucējvērtība (User::casts 'hashed').
+     * Atkārtoti palaižot `php artisan db:seed`, parole tiek iestatīta no jauna.
      * ===================================================================
      */
     public function run(): void
     {
-        $password = env('ADMIN_PASSWORD') ?: Str::password(20);
+        $fromEnv = (string) env('ADMIN_PASSWORD', '');
+        $password = $fromEnv !== '' ? $fromEnv : Str::password(20);
 
         $admin = User::firstOrNew(['username' => 'admin']);
         $admin->email = 'admin@example.test';
@@ -30,9 +32,13 @@ class DatabaseSeeder extends Seeder
         $admin->is_admin = true;   // iestatām tieši, jo is_admin nav $fillable
         $admin->save();
 
-        $this->command?->info('Administratora konts:');
-        $this->command?->info('  lietotājvārds: admin');
-        $this->command?->info('  parole:        '.$password);
-        $this->command?->warn('Saglabājiet šo paroli! Tā vairs netiks parādīta.');
+        $this->command?->info('Administratora konts: lietotājvārds "admin"');
+
+        if ($fromEnv !== '') {
+            $this->command?->info('  parole: kā norādīts .env failā (ADMIN_PASSWORD)');
+        } else {
+            $this->command?->info('  parole: '.$password);
+            $this->command?->warn('Saglabājiet šo paroli! Tā vairs netiks parādīta.');
+        }
     }
 }

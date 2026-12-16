@@ -77,7 +77,7 @@
         <li>Paša veidots middleware <strong>SecurityHeaders</strong> katrai atbildei pievieno drošības galvenes: <code>Content-Security-Policy</code> (skripti/stili tikai no mūsu servera), <code>X-Frame-Options: DENY</code> (clickjacking), <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, HTTPS gadījumā <code>Strict-Transport-Security</code>; noņem <code>X-Powered-By</code>.</li>
         <li>Sesijas sīkdatne: <code>HttpOnly</code> (nav pieejama JavaScript), <code>SameSite=strict</code>, šifrēta.</li>
         <li>Fails <code>.env</code> ar noslēpumiem ir <code>.gitignore</code> – nenonāk GitHub. Tīmekļa serveris rāda tikai mapi <code>public/</code>.</li>
-        <li>Nav noklusētu paroļu: administratora parole tiek ģenerēta nejauši, palaižot seeder.</li>
+        <li>Administratora parole nav ierakstīta kodā: to iestata no <code>.env</code> (<code>ADMIN_PASSWORD</code>). Ja vērtība ir tukša, tiek ģenerēta nejauša parole. <em>Ierobežojums:</em> ērtībai <code>.env.example</code> ir zināma noklusētā parole, ko ražošanā obligāti jānomaina vai jāatstāj tukšu.</li>
         <li>Pašu kļūdu lapas latviski (403, 404, 405, 419, 429, 500, 503).</li>
     </ul>
 
@@ -136,7 +136,7 @@
         <li>Sesijas dati šifrēti (<code>SESSION_ENCRYPT=true</code>), visas sīkdatnes šifrē un paraksta Laravel <code>EncryptCookies</code> middleware.</li>
         <li><code>APP_KEY</code> katrā instalācijā tiek ģenerēts no jauna (<code>php artisan key:generate</code>) un netiek glabāts git.</li>
         <li>Ražošanas vidē visas saites tiek veidotas ar <code>https://</code>, un pa HTTPS tiek sūtīta HSTS galvene.</li>
-        <li>Administratora parole tiek ģenerēta ar kriptogrāfiski drošu <code>Str::password()</code>.</li>
+        <li>Ja <code>ADMIN_PASSWORD</code> nav norādīts, administratora parole tiek ģenerēta ar kriptogrāfiski drošu <code>Str::password()</code>.</li>
         <li><em>Ierobežojums:</em> lokāli <code>php artisan serve</code> darbojas pa HTTP (bez TLS); ražošanā jāizmanto HTTPS un <code>SESSION_SECURE_COOKIE=true</code>.</li>
     </ul>
 
@@ -226,7 +226,7 @@
         <li><strong>Vienāds kļūdas paziņojums</strong> neeksistējošam lietotājam un nepareizai parolei – nevar uzzināt, kuri konti eksistē.</li>
         <li><strong>Sesijas drošība:</strong> <code>session()->regenerate()</code> pēc pieteikšanās (session fixation), <code>invalidate()</code> pēc iziešanas, sesija beidzas pēc 30 min neaktivitātes un aizverot pārlūku.</li>
         <li>Pēc paroles maiņas tiek <strong>izdzēstas visas pārējās sesijas</strong> (citās ierīcēs).</li>
-        <li>Nav noklusētu/zināmu paroļu (administratoram – nejauša).</li>
+        <li>Administratora parole nav kodā (tikai <code>.env</code>), un datubāzē tā glabājas tikai kā bcrypt jaucējvērtība. Lokālajai palaišanai paredzēto noklusēto paroli ražošanā jānomaina.</li>
         <li><em>Ierobežojums:</em> divfaktoru autentifikācija (2FA) nav ieviesta; ja nav interneta, HaveIBeenPwned pārbaude tiek izlaista (pārējie noteikumi paliek spēkā).</li>
     </ul>
 
