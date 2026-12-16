@@ -44,9 +44,9 @@ php -m        # sarakstā jābūt pdo_sqlite
    - izveido datubāzes failu `database/database.sqlite` un tabulas (`php artisan migrate`);
    - izveido administratora kontu (`php artisan db:seed`).
 
-   > ⚠️ Konsolē tiks parādīta **administratora parole** (lietotājvārds `admin`). Pierakstiet to, jo tā tiek ģenerēta nejauši un vairs netiek parādīta.
-   > Ja parole aizmirsta, palaidiet `php artisan db:seed`, un tiks ģenerēta jauna.
-   > Ja vēlaties savu paroli, pirms tam failā `.env` ierakstiet `ADMIN_PASSWORD=JūsuDrošāParole!1`.
+   > **Administratora konts:** lietotājvārds `admin`, parole `Admin-Parole-2026!`.
+   > Parole tiek ņemta no `.env` (`ADMIN_PASSWORD`). Lai to nomainītu, izmainiet `.env` un palaidiet `php artisan db:seed`.
+   > Ja `ADMIN_PASSWORD` atstāj tukšu, tiek ģenerēta nejauša parole, ko parāda konsolē. Ražošanā tā ir pareizā izvēle.
 
 5. Palaist serveri:
 

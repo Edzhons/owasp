@@ -22,7 +22,7 @@
         <li>Izvēlnē atveriet <strong>Jauns pieteikums</strong>, aizpildiet formu (e-pasts, tālrunis, temats, kategorija, prioritāte, ziņojums) un iesniedziet.</li>
         <li>Sadaļā <strong>Mani pieteikumi</strong> redzams jūsu pieteikumu saraksts un statuss; uzklikšķinot uz temata – pilna informācija.</li>
         <li>Sadaļā <strong>Profils</strong> var mainīt lietotājvārdu, paroli vai dzēst kontu.</li>
-        <li>Administrators (konts <code>admin</code>, parole tiek izveidota, palaižot <code>php artisan db:seed</code>) redz sadaļu <strong>Visi pieteikumi</strong> un maina pieteikumu statusus.</li>
+        <li>Administrators (konts <code>admin</code>, parole norādīta failā <code>.env</code> → <code>ADMIN_PASSWORD</code>) redz sadaļu <strong>Visi pieteikumi</strong> un maina pieteikumu statusus.</li>
         <li>Sadaļā <a href="{{ route('security') }}">Drošības pārskats</a> aprakstīts, kā lietotnē īstenots katrs OWASP Top 10 punkts.</li>
     </ol>
 </section>
@@ -68,7 +68,7 @@
         <tr>
             <td><strong>Seeders &amp; Factories</strong></td>
             <td>Sākotnējo un testa datu ģenerēšana.</td>
-            <td><code>DatabaseSeeder</code> izveido administratora kontu ar nejaušu paroli; factories izmanto automātiskajos testos.</td>
+            <td><code>DatabaseSeeder</code> izveido administratora kontu ar paroli no <code>.env</code>; factories izmanto automātiskajos testos.</td>
         </tr>
         <tr>
             <td><strong>Middleware</strong></td>
