@@ -1,0 +1,36 @@
+Praktiskais darbs "Droša tīmekļa lietotne"
+Uzdevumi:
+
+1. Izvēlēties tīmekļa ietvaru (framework) un datubāzi. Ieteicams izmantot Laravel, bet var izvēlēties arī citu ietvaru, piemēram, Symfony, Django, Flask, Express vai NestJS. Tīrs PHP bez ietvara šoreiz neder!
+
+2. Izstrādāt tīmekļa lietotni – pieteikumu sistēmu, kurā lietotāji var reģistrēties, iesniegt pieteikumus un redzēt tikai savus pieteikumus.
+
+3. Lietotnē īstenot pēc iespējas visus OWASP TOP 10:2025 punktus un lietotnes drošības sadaļā aprakstīt, kā katrs no tiem īstenots.
+
+4. Lietotnē izveidot šādas, skaidri nodalītas sadaļas, kas izvēlnē atrodamas uzreiz:
+
+Sākumlapa (pieejama visiem)
+ * kas ir lietotne un kā to lietot.
+ * vispārīga informācija par izvēlēto ietvaru un tā galvenajām iespējām (piemēram, Laravel: MVC, Routing, Blade, Migration, Middleware, Auth u.c.). Kas tās ir, ko tās dod?
+ * ietvara komandrinda (piemēram, Laravel ir Artisan CLI) – pierakstīt un paskaidrot biežāk lietotās komandas; kāpēc tādas vispār nepieciešamas?
+
+Reģistrācijas un pieteikšanās lapa (pieejama neautentificētiem lietotājiem)
+
+Profils (pieejams tikai autentificētiem lietotājiem)
+ * lietotājvārda, paroles maiņa un konta dzēšana.
+
+Mani pieteikumi (pieejami tikai autentificētiem lietotājiem)
+ * saraksts un katra pieteikuma apskate.
+
+Jauns pieteikums (pieejams tikai autentificētiem lietotājiem)
+ * forma: e-pasts, tālrunis, temats, prioritāte (zema / vidēja / augsta), ziņojums u.c. pēc ieskatiem.
+
+Drošības pārskats (pieejams visiem)
+Par katru OWASP Top 10 punktu aprakstīt, kā tas īstenots tieši šajā projektā:
+ * kā risks novērsts – ar kādu ietvara rīku, bibliotēku vai paša kodu;
+ * kur tas ir kodā – fails un funkcija;
+ * kā to pārbaudīt – darbība un sagaidāmais rezultāts.
+Vispārīgus OWASP aprakstus nepārrakstīt – tikai sava projekta risinājumus.
+
+When writing the code, keep it simple enough for me to navigate through and understand. In places where there are the OWASP things described, put clear comments at the top, so I can easily find those places.
+Also, not ALL of the OWASP has to be done 100%, if it can't be done because of limitations. I plan on launching it locally, so also include a readme or something in the project root, simply describing how to launch it, using vscode. The idea is that I just push everything to github or something, so that I can download the zip and just launch it locally.
