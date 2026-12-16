@@ -1,0 +1,13 @@
+# OWASP A03:2025 – Programmatūras piegādes ķēdes kļūmes
+# GitHub Dependabot reizi nedēļā pārbauda Composer atkarības un GitHub Actions
+# versijas un automātiski izveido Pull Request ar drošības atjauninājumiem.
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

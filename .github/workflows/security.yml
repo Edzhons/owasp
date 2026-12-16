@@ -1,0 +1,41 @@
+# OWASP A03:2025 / A08:2025 – piegādes ķēdes un integritātes pārbaudes.
+# Pie katra push / pull request GitHub automātiski:
+#   1) pārbauda composer.json un composer.lock (validate),
+#   2) meklē zināmas ievainojamības atkarībās (composer audit),
+#   3) palaiž visus drošības testus (php artisan test).
+name: Drošības pārbaudes
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, mbstring, openssl
+
+      - name: Validēt composer.json un composer.lock
+        run: composer validate --strict
+
+      - name: Instalēt atkarības (tieši no composer.lock)
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Pārbaudīt zināmās ievainojamības
+        run: composer audit
+
+      - name: Sagatavot vidi
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Palaist testus
+        run: php artisan test
